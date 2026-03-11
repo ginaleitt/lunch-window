@@ -33,7 +33,7 @@ export async function createGroup({ name }) {
 
   const groupRef = doc(collection(db, "groups"));
   await setDoc(groupRef, {
-    name,
+    name: normalizedName,
     code,
     createdAt: serverTimestamp(),
     lastVisitedAt: getTodayString(),
@@ -68,8 +68,8 @@ export async function touchGroupLastVisited(groupId) {
 export async function upsertSubmission(groupId, { name, windows, note }) {
   const today = getTodayString();
   // Use name+date as the document ID to ensure upsert behavior
-  const name = normalizeName(name);
-  const submissionId = `${today}_${name.toLowerCase().replace(/\s+/g, "_")}`;
+  const normalizedName  = normalizeName(name);
+  const submissionId = `${today}_${normalizedName.toLowerCase().replace(/\s+/g, "_")}`;
   const ref = doc(db, "groups", groupId, "submissions", submissionId);
   await setDoc(ref, {
     name,
@@ -83,8 +83,8 @@ export async function upsertSubmission(groupId, { name, windows, note }) {
 
 export async function getMySubmission(groupId, name) {
   const today = getTodayString();
-  const name = normalizeName(name);
-  const submissionId = `${today}_${name.toLowerCase().replace(/\s+g/, "_")}`;
+  const normalizedName  = normalizeName(name);
+  const submissionId = `${today}_${normalizedName.toLowerCase().replace(/\s+g/, "_")}`;
   const ref = doc(db, "groups", groupId, "submissions", submissionId);
   const snap = await getDoc(ref);
   if (!snap.exists()) return null;
@@ -93,8 +93,8 @@ export async function getMySubmission(groupId, name) {
 
 export async function deleteSubmission(groupId, name) {
   const today = getTodayString();
-  const name = normalizeName(name);
-  const submissionId = `${today}_${name.toLowerCase().replace(/\s+g/, "_")}`;
+  const normalizedName  = normalizeName(name);
+  const submissionId = `${today}_${normalizedName.toLowerCase().replace(/\s+g/, "_")}`;
   const ref = doc(db, "groups", groupId, "submissions", submissionId);
   await deleteDoc(ref);
 }
