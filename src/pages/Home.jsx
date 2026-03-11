@@ -12,7 +12,7 @@ export default function Home() {
         <div className="text-center mb-24">
           <h1 className="display">Find your<br /><em>lunch window.</em></h1>
           <p className="text-2 mt-12" style={{ fontSize: "1rem", lineHeight: 1.6 }}>
-            Share your free time, find the overlap,<br />and decide: go out or cook at home?
+            Share your free time and find the overlap.
           </p>
         </div>
 
